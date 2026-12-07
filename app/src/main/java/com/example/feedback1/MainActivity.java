@@ -97,11 +97,14 @@ public class MainActivity extends AppCompatActivity {
 
                     Tarea tarea = taskAdapter.getItem(position);
 
-                    Toast.makeText(
-                            this,
-                            tarea.getTitulo(),
-                            Toast.LENGTH_SHORT
-                    ).show();
+                    Intent intent = new Intent(
+                            MainActivity.this,
+                            DetallesTareaActivity.class
+                    );
+
+                    intent.putExtra("tarea_id", tarea.getId());
+
+                    startActivity(intent);
 
                 });
     }
