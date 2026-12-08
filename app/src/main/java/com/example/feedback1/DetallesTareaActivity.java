@@ -16,6 +16,10 @@ import androidx.core.view.WindowInsetsCompat;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+import android.view.Menu;
+import android.view.MenuItem;
+
+
 public class DetallesTareaActivity extends AppCompatActivity {
 
     private ImageView imageViewDetalle;
@@ -40,6 +44,14 @@ public class DetallesTareaActivity extends AppCompatActivity {
 
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_detalles_tarea);
+
+        //Configurar el ActionBar
+        if (getSupportActionBar() != null) {
+
+            getSupportActionBar().setTitle("Detalles de la tarea");
+
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        }
 
         //Para evitar la superposición con las barras del sistema
         ViewCompat.setOnApplyWindowInsetsListener(
@@ -326,6 +338,57 @@ public class DetallesTareaActivity extends AppCompatActivity {
             }
         });
     }
+
+    //Crear el menú de detalles
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+
+        getMenuInflater().inflate(R.menu.menu_detalles, menu);
+
+        return true;
+    }
+
+    //Gestionar las opciones del menú
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+
+        int id = item.getItemId();
+
+        if (id == R.id.menuModificar) {
+
+            if (buttonModificar.isEnabled()) {
+                modificarTarea();
+            }
+
+            return true;
+
+        } else if (id == R.id.menuEliminar) {
+
+            if (buttonEliminar.isEnabled()) {
+                confirmarEliminacion();
+            }
+
+            return true;
+
+        } else if (id == R.id.menuVolver
+                || id == android.R.id.home) {
+
+            if (buttonVolver.isEnabled()) {
+                finish();
+            }
+
+            return true;
+
+        } else if (id == R.id.menuAcercaDe) {
+
+            AcercaDe.mostrar(this);
+
+            return true;
+        }
+
+        return super.onOptionsItemSelected(item);
+    }
+
 
     //Liberar recursos
     @Override

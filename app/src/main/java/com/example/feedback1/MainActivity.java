@@ -17,6 +17,9 @@ import java.util.concurrent.Executors;
 
 import android.content.Intent;
 
+import android.view.Menu;
+import android.view.MenuItem;
+
 
 public class MainActivity extends AppCompatActivity {
 
@@ -192,6 +195,50 @@ public class MainActivity extends AppCompatActivity {
             }
         });
     }
+
+
+    // Crear el menú de opciones
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+
+        getMenuInflater().inflate(R.menu.menu_main, menu);
+
+        return true;
+    }
+
+    // Gestionar las pulsaciones del menú
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+
+        int id = item.getItemId();
+
+        if (id == R.id.menuNuevaTarea) {
+
+            Intent intent = new Intent(
+                    MainActivity.this,
+                    EditarTareaActivity.class
+            );
+
+            startActivity(intent);
+
+            return true;
+
+        } else if (id == R.id.menuActualizar) {
+
+            cargarTareas();
+
+            return true;
+
+        } else if (id == R.id.menuAcercaDe) {
+
+            AcercaDe.mostrar(this);
+
+            return true;
+        }
+
+        return super.onOptionsItemSelected(item);
+    }
+
 
     //Para liberar los recursos
     @Override

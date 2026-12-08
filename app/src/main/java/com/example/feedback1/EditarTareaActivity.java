@@ -17,6 +17,10 @@ import androidx.core.view.WindowInsetsCompat;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+import android.view.Menu;
+import android.view.MenuItem;
+
+
 public class EditarTareaActivity extends AppCompatActivity {
 
     private TextView textViewTituloPantalla;
@@ -45,6 +49,14 @@ public class EditarTareaActivity extends AppCompatActivity {
 
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_editar_tarea);
+
+        //Configurar el ActionBar
+        if (getSupportActionBar() != null) {
+
+            getSupportActionBar().setTitle("Editar tarea");
+
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        }
 
         //Para evitar la superposición con las barras del sistema
         ViewCompat.setOnApplyWindowInsetsListener(
@@ -298,6 +310,49 @@ public class EditarTareaActivity extends AppCompatActivity {
             }
         });
     }
+
+    // Crear el menú de edición
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+
+        getMenuInflater().inflate(R.menu.menu_editar, menu);
+
+        return true;
+    }
+
+    // Gestionar las opciones del menú
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+
+        int id = item.getItemId();
+
+        if (id == R.id.menuGuardar) {
+
+            if (buttonGuardar.isEnabled()) {
+                guardarTarea();
+            }
+
+            return true;
+
+        } else if (id == R.id.menuCancelar
+                || id == android.R.id.home) {
+
+            if (buttonCancelar.isEnabled()) {
+                finish();
+            }
+
+            return true;
+
+        } else if (id == R.id.menuAcercaDe) {
+
+            AcercaDe.mostrar(this);
+
+            return true;
+        }
+
+        return super.onOptionsItemSelected(item);
+    }
+
 
     //Liberar recursos
     @Override

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/menuModificar"
+        android:title="Modificar tarea"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/menuEliminar"
+        android:title="Eliminar tarea"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/menuVolver"
+        android:title="Volver"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/menuAcercaDe"
+        android:title="Acerca de"
+        app:showAsAction="never" />
+
+</menu>
